@@ -1,12 +1,6 @@
 name: Everloom Durable Runtime
 
 on:
-  push:
-    branches: [root]
-    paths: ["runtime/durable/**", ".github/workflows/durable-runtime.yml"]
-  pull_request:
-    branches: [root]
-    paths: ["runtime/durable/**", ".github/workflows/durable-runtime.yml"]
   workflow_dispatch:
 
 permissions:
