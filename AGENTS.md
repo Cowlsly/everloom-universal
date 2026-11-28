@@ -40,3 +40,7 @@ Protocol changes should preserve backward compatibility where practical and upda
 
 ## Definition of done
 A change is done only when its acceptance criteria are met, relevant validation passes, documentation reflects behavioural changes, blockers are explicit, and durable state is sufficient for another worker to resume.
+
+## Mandatory temporal-aware execution
+
+Follow the temporal-awareness and operational-continuity amendment in [EVERLOOM.md](EVERLOOM.md). Record real clock evidence, elapsed/session/idle/deadline state, progress and failed attempts; change method on stagnation and replan or hand off at the four-hour ceiling. Respect scoped permissions and budget; do not invent background work or time data. Carry temporal state into every durable handoff. Implementation tasks are queued in ROADMAP.md and TODO.md.
