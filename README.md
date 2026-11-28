@@ -130,3 +130,7 @@ The original uploaded v1.0.0 ZIP remains as provenance/archive material. The nor
 ## License
 
 See `LICENSE`.
+
+## Planned core architecture: temporal awareness
+
+Everloom's mandatory design now includes persistent temporal awareness, human-time protection, authorized operational independence, provider-neutral interoperability and private infrastructure visibility. See [canonical protocol](EVERLOOM.md), [roadmap](ROADMAP.md) and [to-do](TODO.md). These are requirements, not verified runtime features.
