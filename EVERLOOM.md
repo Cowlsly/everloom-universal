@@ -88,3 +88,24 @@ Everloom never grants permissions. Adapt tool usage to the current platform with
 ## Core rule
 
 Do not optimise for appearing busy. Optimise for persistent, verified, reusable progress.
+
+## Core architecture amendment — temporal awareness and operational continuity (2026-11-28)
+
+**Mandatory design requirement; implementation and verification pending.** Time awareness is a core Everloom capability, not an optional persona feature. All participating agents and adapters must distinguish verified wall-clock time, elapsed time, active execution, human-attended time, inactivity and unknown intervals. No claim of subjective experience or continuous background execution is implied.
+
+1. **Temporal awareness:** Persist UTC event timestamps, timezone context (IANA), session/task IDs, session start/end, last interaction, last verified progress, deadlines and troubleshooting attempts. Measure in-process elapsed duration using a monotonic clock; across restarts derive elapsed wall time from trusted persisted events and mark uncertainty/clock skew. Do not infer user effort from idle time.
+2. **Human time awareness:** Track repeated failures, time since meaningful verified progress, active troubleshooting time and human interventions. Default proposed escalation: after two materially identical failures or 30 minutes without progress, change method; after 60 minutes, checkpoint and seek an independent authorized route; at four hours without meaningful progress, mandatory replan, handoff or explicit blocker with evidence. Urgent deadlines and cost limits override these thresholds earlier. Reset progress timer only on evidence, not narration. Thresholds configurable.
+3. **Operational independence:** Persist task leases, scoped authorizations, expiry, budgets, idempotency keys, retry limits and recovery state. Execute only supported, authorized work; ask only for genuine permission/decision blockers. Never claim background execution without a real runner; no permission escalation, unapproved spending or destructive actions.
+4. **Interoperability:** Publish versioned portable event and checkpoint contracts, JSON/UTC timestamps, provider-neutral HTTP/MCP adapters, explicit capability negotiation and unknown-time fallback. Preserve backward compatibility and export/import without vendor lock-in.
+5. **Centralised infrastructure management:** Maintain a private source-linked inventory of services, permissions, credential references (never secret values), costs, trial expiry, health, dependencies and last verification. Expose stale/unknown state, not fabricated status.
+
+### Implementation sequence
+- P0 / TAW-01: agree on event envelope, clock provenance, progress evidence and synthetic fixtures; update schema compatibly and validate.
+- P1 / TAW-02: implement durable session/task timing, deadline calculations, restart/clock-skew handling and retry ledger.
+- P1 / TAW-03: implement configurable stagnation policy, bounded fallback, escalation and resume packet; test repeated failure and four-hour scenario with fake clock.
+- P1 / TAW-04: add scoped leases, budget enforcement and provider-neutral adapters; prove idempotent retry, revocation and denied actions.
+- P1 / TAW-05: integrate private infrastructure inventory and deadline/cost visibility with Nexus/control room after authorization gates.
+- P2 / TAW-06: cross-provider conformance tests, Android/mobile usability, operator docs and release evidence. No production claims until verification.
+
+Canonical backend: [Everloom Memory Nexus](https://github.com/Cowlsly-Labs/Everloom-Memory-Nexus). Public website must describe planned capability as planned until demonstrated.
+
