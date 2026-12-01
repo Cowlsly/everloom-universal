@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://everloom.local/schemas/event_envelope.schema.json",
+  "title": "Everloom Temporal Event Envelope",
+  "type": "object",
+  "required": ["event_id", "event_type", "timestamp_utc", "timezone", "session_id", "task_id", "provenance", "progress_evidence"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {"type": "string", "enum": ["session_start", "session_end", "task_progress", "checkpoint", "failure", "retry", "escalation", "handoff", "lease_acquired", "lease_expired"]},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "timezone": {"type": "string", "description": "IANA timezone, e.g. Australia/Perth"},
+    "session_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "monotonic_elapsed_ms": {"type": ["integer", "null"], "minimum": 0},
+    "clock_skew_ms": {"type": ["integer", "null"]},
+    "provenance": {
+      "type": "object",
+      "required": ["source", "confidence"],
+      "properties": {
+        "source": {"type": "string", "enum": ["system_clock", "monotonic", "persisted_event", "synthetic", "unknown"]},
+        "confidence": {"type": "string", "enum": ["verified", "inferred", "unknown"]},
+        "agent": {"type": "string"}
+      }
+    },
+    "progress_evidence": {
+      "type": "object",
+      "properties": {
+        "verified_progress": {"type": "boolean"},
+        "evidence_type": {"type": "string"},
+        "artifact_ref": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}
