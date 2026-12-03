@@ -50,7 +50,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def validate_json_against_schema(schema_path: Path, instance_path: Path) -> None:
+def validate_json_file(schema_path: Path, instance_path: Path) -> None:
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     instance = json.loads(instance_path.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -67,13 +67,7 @@ def main() -> None:
     if missing:
         fail("missing required files: " + ", ".join(missing))
 
-    # Task manifest
-    validate_json_against_schema(
-        ROOT / "schemas/task.schema.json",
-        ROOT / ".everloom/task.yml",  # note: yaml, but validate after load
-    )  # Wait, task is yaml, fix below
-
-    # Proper task validation (yaml)
+    # Task manifest (YAML)
     task_schema = json.loads((ROOT / "schemas/task.schema.json").read_text(encoding="utf-8"))
     task_manifest = yaml.safe_load((ROOT / ".everloom/task.yml").read_text(encoding="utf-8"))
     task_validator = Draft202012Validator(task_schema)
@@ -83,14 +77,21 @@ def main() -> None:
             location = ".".join(str(part) for part in error.path) or "<root>"
             print(f"TASK SCHEMA ERROR at {location}: {error.message}", file=sys.stderr)
         raise SystemExit(1)
+    print("Task manifest validated against schemas/task.schema.json")
 
-    # Event fixtures
+    # Event fixtures (JSON)
     event_schema_path = ROOT / "schemas/event.schema.json"
     fixtures_dir = ROOT / "fixtures/events"
     if fixtures_dir.is_dir():
-        for fixture in fixtures_dir.glob("*.json"):
-            validate_json_against_schema(event_schema_path, fixture)
+        fixture_count = 0
+        for fixture in sorted(fixtures_dir.glob("*.json")):
+            validate_json_file(event_schema_path, fixture)
             print(f"Validated event fixture: {fixture.name}")
+            fixture_count += 1
+        if fixture_count == 0:
+            print("WARNING: no event fixtures found in fixtures/events/")
+    else:
+        print("WARNING: fixtures/events/ directory not found")
 
     resume = (ROOT / ".everloom/RESUME.md").read_text(encoding="utf-8")
     absent_headings = [heading for heading in REQUIRED_RESUME_HEADINGS if heading not in resume]
@@ -104,8 +105,6 @@ def main() -> None:
 
     print("Everloom validation passed")
     print(f"Validated {len(REQUIRED_FILES)} required files")
-    print("Task manifest matches schemas/task.schema.json")
-    print("Event fixtures match schemas/event.schema.json")
     print("Resume packet and Copilot verification vocabulary are present")
 
 
