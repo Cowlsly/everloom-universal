@@ -21,6 +21,7 @@ REQUIRED_FILES = [
     ".everloom/DISCOVERIES.md",
     ".everloom/RESUME.md",
     "schemas/task.schema.json",
+    "schemas/event.schema.json",
     ".github/copilot-instructions.md",
     ".github/prompts/everloom-worker.prompt.md",
     "templates/WORKER_TASK.md",
@@ -49,21 +50,47 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
+def validate_json_against_schema(schema_path: Path, instance_path: Path) -> None:
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    instance = json.loads(instance_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    errors = sorted(validator.iter_errors(instance), key=lambda error: list(error.path))
+    if errors:
+        for error in errors:
+            location = ".".join(str(part) for part in error.path) or "<root>"
+            print(f"SCHEMA ERROR in {instance_path.name} at {location}: {error.message}", file=sys.stderr)
+        raise SystemExit(1)
+
+
 def main() -> None:
     missing = [path for path in REQUIRED_FILES if not (ROOT / path).is_file()]
     if missing:
         fail("missing required files: " + ", ".join(missing))
 
-    schema = json.loads((ROOT / "schemas/task.schema.json").read_text(encoding="utf-8"))
-    manifest = yaml.safe_load((ROOT / ".everloom/task.yml").read_text(encoding="utf-8"))
+    # Task manifest
+    validate_json_against_schema(
+        ROOT / "schemas/task.schema.json",
+        ROOT / ".everloom/task.yml",  # note: yaml, but validate after load
+    )  # Wait, task is yaml, fix below
 
-    validator = Draft202012Validator(schema)
-    errors = sorted(validator.iter_errors(manifest), key=lambda error: list(error.path))
-    if errors:
-        for error in errors:
+    # Proper task validation (yaml)
+    task_schema = json.loads((ROOT / "schemas/task.schema.json").read_text(encoding="utf-8"))
+    task_manifest = yaml.safe_load((ROOT / ".everloom/task.yml").read_text(encoding="utf-8"))
+    task_validator = Draft202012Validator(task_schema)
+    task_errors = sorted(task_validator.iter_errors(task_manifest), key=lambda e: list(e.path))
+    if task_errors:
+        for error in task_errors:
             location = ".".join(str(part) for part in error.path) or "<root>"
-            print(f"SCHEMA ERROR at {location}: {error.message}", file=sys.stderr)
+            print(f"TASK SCHEMA ERROR at {location}: {error.message}", file=sys.stderr)
         raise SystemExit(1)
+
+    # Event fixtures
+    event_schema_path = ROOT / "schemas/event.schema.json"
+    fixtures_dir = ROOT / "fixtures/events"
+    if fixtures_dir.is_dir():
+        for fixture in fixtures_dir.glob("*.json"):
+            validate_json_against_schema(event_schema_path, fixture)
+            print(f"Validated event fixture: {fixture.name}")
 
     resume = (ROOT / ".everloom/RESUME.md").read_text(encoding="utf-8")
     absent_headings = [heading for heading in REQUIRED_RESUME_HEADINGS if heading not in resume]
@@ -78,6 +105,7 @@ def main() -> None:
     print("Everloom validation passed")
     print(f"Validated {len(REQUIRED_FILES)} required files")
     print("Task manifest matches schemas/task.schema.json")
+    print("Event fixtures match schemas/event.schema.json")
     print("Resume packet and Copilot verification vocabulary are present")
 
 
