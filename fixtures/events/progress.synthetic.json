@@ -1,0 +1,17 @@
+{
+  "event_id": "evt-synth-002",
+  "event_type": "task_progress",
+  "timestamp_utc": "2026-12-03T02:00:00Z",
+  "timezone": "Australia/Perth",
+  "clock_source": "synthetic",
+  "monotonic_elapsed_ms": 300000,
+  "session_id": "sess-taw-01-demo",
+  "task_id": "TAW-01",
+  "progress_evidence": "event schema committed and fixtures pass validation",
+  "uncertainty": "none",
+  "payload": {
+    "step": "schema + fixtures",
+    "status": "IMPLEMENTED"
+  },
+  "idempotency_key": "taw01-progress-1"
+}
