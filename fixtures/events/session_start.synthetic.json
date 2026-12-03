@@ -1,0 +1,16 @@
+{
+  "event_id": "evt-synth-001",
+  "event_type": "session_start",
+  "timestamp_utc": "2026-12-03T01:55:00Z",
+  "timezone": "Australia/Perth",
+  "clock_source": "synthetic",
+  "monotonic_elapsed_ms": 0,
+  "session_id": "sess-taw-01-demo",
+  "task_id": null,
+  "progress_evidence": "schema agreed and fixture validated",
+  "uncertainty": "none",
+  "payload": {
+    "note": "Synthetic fixture for TAW-01 event envelope agreement"
+  },
+  "idempotency_key": null
+}
