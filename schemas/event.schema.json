@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://everloom.local/schemas/event.schema.json",
+  "title": "Everloom Event Envelope",
+  "type": "object",
+  "required": ["event_id", "event_type", "timestamp_utc", "clock_source", "session_id", "task_id", "payload"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1, "description": "Unique identifier for this event"},
+    "event_type": {"type": "string", "enum": ["session_start", "session_end", "task_start", "task_progress", "task_complete", "failure", "checkpoint", "interaction", "unknown"], "description": "Type of event"},
+    "timestamp_utc": {"type": "string", "format": "date-time", "description": "ISO 8601 UTC timestamp"},
+    "timezone": {"type": "string", "description": "IANA timezone identifier, e.g. Australia/Perth"},
+    "clock_source": {"type": "string", "enum": ["system", "monotonic", "persisted", "synthetic", "unknown"], "description": "Provenance of the clock"},
+    "monotonic_elapsed_ms": {"type": ["number", "null"], "minimum": 0, "description": "Elapsed time from process start if available"},
+    "session_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": ["string", "null"]},
+    "progress_evidence": {"type": ["string", "null"], "description": "What constitutes verified progress for this event"},
+    "uncertainty": {"type": "string", "enum": ["none", "clock_skew", "restart", "unknown"], "default": "none"},
+    "payload": {"type": "object", "description": "Event-specific data"},
+    "idempotency_key": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
