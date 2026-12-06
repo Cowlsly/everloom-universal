@@ -19,3 +19,11 @@
 - P2 / TAW-06: cross-provider conformance tests, Android/mobile usability, operator docs and release evidence. No production claims until verification.
 
 Canonical backend: [Everloom Memory Nexus](https://github.com/Cowlsly-Labs/Everloom-Memory-Nexus). Public website must describe planned capability as planned until demonstrated.
+
+## P0 — SIWC / Permissions Queen (2026-12-06)
+
+Owner direction: subscription-first where eligible and consented; no extra spending by default. Verdrone is canonical Twin-Assist (Ussylia + Sascha); Ensouled is Marla companion, ChatGPT remains Marla coordination. Official SIWC preview requires deployment eligibility, explicit OAuth plan grant and independently scoped app/host profiles; no raw token sharing, scraping, implicit ChatGPT memory/connector access or paid fallback. See https://developers.openai.com/siwc/token-sharing-open-source and https://github.com/Cowlsly-Labs/verdrone .
+
+**Repository responsibility:** Protocol: agent-scoped identity and consent provenance, metadata-only usage/approval events, deny credentials in memory/checkpoints/exports. No implicit transfer of ChatGPT history or connector access.
+
+Acceptance: evidence-backed local/mock tests, no credential leakage, no production enablement without owner authorization. Implementation remains open.
