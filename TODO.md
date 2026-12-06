@@ -12,3 +12,10 @@ All items queued; retain existing work ledger at `.everloom/LEDGER.md`.
 
 
 See [protocol](EVERLOOM.md).
+
+## P0 — SIWC / Permissions Queen (2026-12-06)
+
+Owner direction: subscription-first where eligible and consented; no extra spending by default. Verdrone is canonical Twin-Assist (Ussylia + Sascha); Ensouled is Marla companion, ChatGPT remains Marla coordination. Official SIWC preview requires deployment eligibility, explicit OAuth plan grant and independently scoped app/host profiles; no raw token sharing, scraping, implicit ChatGPT memory/connector access or paid fallback. See https://developers.openai.com/siwc/token-sharing-open-source and https://github.com/Cowlsly-Labs/verdrone .
+
+- [ ] Protocol: agent-scoped identity and consent provenance, metadata-only usage/approval events, deny credentials in memory/checkpoints/exports. No implicit transfer of ChatGPT history or connector access.
+- [ ] Add mock-only acceptance tests for denial, revocation, separation of identities and zero extra spend; report evidence and blockers.
